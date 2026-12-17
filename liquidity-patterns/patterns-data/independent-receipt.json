@@ -1,0 +1,110 @@
+{
+  "status": "passed",
+  "version": "independent_savi_patterns_v1",
+  "snapshot": "initial",
+  "created_at_utc": "2026-12-16T23:46:57.826381+00:00",
+  "auditor_sha256": "3b56d1956df14a3cd2e4d3e44d41214b2a4108a4079d180b8c2220b0b37db4a7",
+  "config_sha256": "4336498782febf72924eb4a50ab6927ed9745aacb03b56d0e4bdb556eabbb7f9",
+  "snapshot_manifest_sha256": "0509894675754e5e52f41256188e62aaf192a77b350b5a3478cf7d85aaf74344",
+  "extensions_manifest_sha256": "5924af2820382d0c6abb92fd72175c54abb8b5d872f513abb27ebc8ccb1fdeb1",
+  "checked_snapshot_files": 26,
+  "source_matrix": {
+    "source_assets": [
+      "AAPL",
+      "AMZN",
+      "GOOGL",
+      "ORCL",
+      "ALX",
+      "ITIC",
+      "WDAY",
+      "IWM"
+    ],
+    "rebuilt_matrix_values": 141375960,
+    "paired_rows": 214206,
+    "cell_rows": 5280,
+    "transition_rows": 5104,
+    "intraday_rows": 144,
+    "checked_checkpoint_files": 780,
+    "all_asset_negative_cells": 6023,
+    "negative_assets": [
+      {
+        "asset": "ITIC",
+        "negative_cells": 83,
+        "minimum_cost_bps": -6.670001667500444
+      },
+      {
+        "asset": "WDAY",
+        "negative_cells": 5940,
+        "minimum_cost_bps": -3830.93981236025
+      }
+    ]
+  },
+  "summaries": {
+    "shape_summary_rows": 660,
+    "reversal_summary_rows": 22,
+    "paired_quantity_rows": 1170,
+    "extension_rounding_rows": 11700,
+    "extension_asymmetry_rows": 1170,
+    "extension_period_rows": 2340,
+    "descriptive_correlations": 36,
+    "asset_property_rows": 195
+  },
+  "saved_models": {
+    "aggregate_models": 6150,
+    "cell_models": 405900,
+    "matched_models": 281400,
+    "pooled_source_rows": 4020,
+    "independently_checked_fdr_families": 2922,
+    "reread_source_tables": 128,
+    "reread_source_model_rows": 61640,
+    "source_model_assets": [
+      "AAPL",
+      "ABBV",
+      "ALX",
+      "AMZN",
+      "GOOGL",
+      "ITIC",
+      "ORCL",
+      "WDAY"
+    ],
+    "opening_sample_comparisons": 1950
+  },
+  "predictor_strata": {
+    "rebuilt_assets": [
+      "AMZN",
+      "ORCL",
+      "ITIC"
+    ],
+    "rebuilt_stratum_rows": 312,
+    "interpretation": "Within-date centering only; clock effects are not removed and strata are descriptive."
+  },
+  "price_extension": {
+    "source_price_days_reconstructed": 60,
+    "source_assets": [
+      "ALX",
+      "AMZN",
+      "WDAY"
+    ],
+    "source_receipts": 3900,
+    "price_correlations": 12
+  },
+  "influence": {
+    "available": true,
+    "influence_manifest_sha256": "78fcf21fb4c55a54bcd7a9acd173629013597b7c91c3d67c3d2a16be5c58cb33",
+    "source_event_receipt_sha256": "5c06a9a2b3aacdcb121301e2ffa89e38f4d7b527d14b98f26f13aa08bd265c36",
+    "source_event_receipt": "outputs/quality_checks/savi_liquidity_patterns_20261216/source_events/receipt.json",
+    "original_models_reproduced": 2,
+    "exploratory_sensitivity_models": 2
+  },
+  "original_inputs_modified": false,
+  "original_models_refitted": false,
+  "raw_archives_read_by_this_auditor": false,
+  "limitations": [
+    "Canonical matrix full hash and original model correctness rely on previously completed full-artifact audits; this audit rebuilds bounded actual matrix slices and reconciles all summary tables.",
+    "The source-event receipt describes preserved anomalous negative costs and remaining interpretation uncertainty; audit passage does not certify those events as economically typical.",
+    "Horizon nesting is mechanical; quantity ordering is unrestricted; cost plateaus do not identify optimizer completion times.",
+    "Cross-asset rank correlations and within-date predictor strata are descriptive, with dependent assets and multiple exploratory comparisons.",
+    "The hindsight observed-execution minimum is not an implementable ex ante policy or causal impact estimate."
+  ],
+  "influence_manifest_sha256": "78fcf21fb4c55a54bcd7a9acd173629013597b7c91c3d67c3d2a16be5c58cb33"
+}

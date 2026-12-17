@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Liquidity surfaces: empirical patterns and the value of waiting</title><style>
+body{margin:0;color:#1d2a38;background:white;font:17px/1.6 Georgia,serif}main{max-width:1080px;margin:auto;padding:32px 28px 80px}h1,h2,h3,nav,table{font-family:Arial,sans-serif}h1{font-size:30px;line-height:1.2}h2{margin:34px 0 14px;font-size:22px;line-height:1.3}h3{font-size:18px;margin-top:28px}p{margin:0 0 16px}a{color:#176b9b}nav{font-size:14px;margin-bottom:30px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:16px 0 24px}th,td{text-align:left;border-bottom:1px solid #d9e0e7;padding:8px 9px;vertical-align:top}th{background:#edf3f8}td{font-variant-numeric:tabular-nums}figure{margin:24px 0}figure img{display:block;max-width:100%;height:auto}figcaption{font:12px/1.5 Arial,sans-serif;color:#46566a;margin:10px 0 22px}li{margin-bottom:10px}@media(max-width:600px){body{font-size:16px}main{padding:20px 14px}h1{font-size:25px}table{font-size:11px}}@page{size:A4;margin:16mm 14mm} @media print{body{font-size:10pt;line-height:1.4}main{max-width:none;padding:0}h1{font-size:19pt}h2{font-size:14pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}table{font-size:7.5pt}figure{break-inside:avoid;margin:18px 0}figure img{max-height:88mm}figcaption{font-size:8pt}nav{display:none}p{orphans:3;widows:3}a{color:inherit;text-decoration:none}}
+</style><link rel="canonical" href="https://www.faycaldrissi.com/liquidity-patterns/"><meta name="description" content="Liquidity surface research: definitions, methods and empirical findings."></head><body><main><nav><a href="/">Fayçal Drissi</a> · <a href="/coauthor-note/">Explanatory note</a> · <a href="/liquidity-patterns/">Interesting patterns</a> · <a href="liquidity-patterns.pdf" download>Download PDF</a> · <a href="liquidity-patterns.md" download>Editable text</a></nav><h1>Liquidity surfaces: expected patterns, surprises, and the value of waiting</h1>
+<p>Exploratory findings. Snapshot: 16 December 2026, 23:40, Casablanca time. The report reuses historical observed execution data and sealed regression results. No execution simulations or new cost models enter the report.</p>
+<h2>Main findings</h2>
+<ul>
+<li><strong>An exceptional auction/resumption episode dominates the pooled cost variation.</strong> Independently checked WDAY observations account for 90.3% of buy cost variation and 92.7% of sell cost variation remaining after the pooled fixed effects. The extreme negative costs occur immediately after trading resumes. The report preserves the original estimates and reports a separate influence check; the extreme costs should not be read as ordinary strategic execution opportunities.</li>
+</ul>
+<ul>
+<li><strong>The amount saved by waiting varies greatly across assets and quantities.</strong> On the same starts across three quantities, the median ticker’s mean buy cost reduction from a ten-minute deadline to a sixty-minute deadline is 1.198 basis points at 0.01% of usual daily volume and 1.734 basis points at 0.963%. The larger-quantity waiting gain exceeds the smaller-quantity waiting gain for 96.7% of the 180 tickers with a common sample.</li>
+</ul>
+<ul>
+<li><strong>Larger quantities do not always have higher per-share minimum costs.</strong> At a ten-minute deadline, a larger adjacent quantity has a lower cost in 24.1% of the 64,679,730 supported buy comparisons. Whole recorded executions create different feasible combinations for different exact quantities.</li>
+</ul>
+<ul>
+<li><strong>The original “spread matters mainly for large orders” pattern does not hold uniformly across assets.</strong> The full-history individual and pooled results contain many small-quantity associations. The original three-asset examples do not establish a universal quantity threshold.</li>
+</ul>
+<ul>
+<li><strong>Statistical evidence and economic explanation differ.</strong> Nearly every available-cell pooled spread slope is positive and passes a 5% false-discovery-rate check, but spread explains little remaining cost variation. Requiring identical complete-surface observations weakens the spread results sharply.</li>
+</ul>
+<ul>
+<li><strong>Spread strongly describes long-run differences between assets, even when within-asset associations are weak.</strong> Across the 180 tickers with the three-quantity common sample, the rank correlation between typical spread and mean ten-minute buy cost at the largest displayed quantity is 0.975. The pooled fixed effects remove persistent asset and daily levels, so the pooled regression answers a different question.</li>
+</ul>
+<h2>What the surface describes</h2>
+<p>A liquidity surface reports the cheapest observed way to execute an exact quantity before a deadline, separately for buys and sells. Every selected execution is a whole recorded visible execution group. The selected execution groups keep chronological order. The minimization may skip execution groups and may finish before the deadline.</p>
+<p>The cost of each execution is measured relative to the midpoint immediately before that execution group. The surface uses the volume-weighted mean of those execution costs in basis points. The child-midpoint benchmark removes the direct contribution of directional midpoint drift between the programme start and later executions.</p>
+<p>The child-midpoint cost excludes midpoint movements during the programme and includes no penalty for waiting or execution risk. A reduction in child-midpoint cost therefore need not reduce the investor’s cost relative to the programme-start price.</p>
+<p><strong>The minimum uses knowledge of future recorded executions.</strong> A real investor at the programme start does not know the future execution path. The surface therefore measures a historical opportunity to execute cheaply with hindsight. The surface does not establish an implementable trading strategy, and the surface does not estimate the effect that a new investor’s order would have caused.</p>
+<p>The strategic dimension concerns the opportunity to wait for cheaper aggressive executions and to choose among recorded executions. The strategic dimension concerns execution opportunity rather than a demonstrated ability to forecast future price changes. The stored minimum cost does not identify the winning execution times, the winning number of children, or the winning completion time.</p>
+<h3>An important source-data warning</h3>
+<p>The full outcome scan finds 6,023 negative raw cell observations. Negative observations are preserved. The negative observations occur in ITIC (minimum -6.670 basis points), WDAY (minimum -3,830.940 basis points). A negative surface cost means that the selected programme has a favourable average relative to the selected executions’ individual recorded pre-execution midpoints. A negative surface average does not mean that every selected execution has a negative cost.</p>
+<p>For example, the prepared WDAY execution history on 13 August 2026 includes recorded sells at $300 against a pre-child midpoint of $216.905. The cost calculation reproduces approximately −3,830.94 basis points. Independent checks reproduce the raw messages, book states, prephysical quote join and cost arithmetic. On 13 August 2026, all 743 negative eligible WDAY child executions occur within 1.908 milliseconds after trading resumes. On 9 April 2025, the single negative ITIC child execution occurs about 40.3 microseconds after trading resumes. Auction/cross messages precede the checked resumption states. <a href="https://php.lobsterdata.com/info/DataStructure.php">LOBSTER’s event definitions</a> identify the auction and trading-status records.</p>
+<p>The extreme negative observations are auction/resumption source-context flags, not evidence that an investor can reliably obtain such savings. The checked observations should not be described as ordinary price improvement. The current saved regressions include the original outcomes. No clipping, outcome deletion, or silent data correction enters the report. The separate leave-WDAY-out sensitivity below measures influence rather than declaring a corrected dataset. An event-aware eligibility rule would require a separately specified and validated construction change.</p>
+<h2>More time: how valuable is waiting?</h2>
+<p>For a fixed quantity, side and start, every execution combination available before ten minutes remains available before sixty minutes. A longer deadline therefore cannot raise the historical minimum. The direction of the horizon slope follows from the definition. The empirical questions concern the size of the cost reduction, the assets receiving the largest reduction, and the deadlines after which further reductions become small.</p>
+<p>The waiting comparison below uses exactly the same starts for all three displayed quantities and both deadlines within each ticker and side. Cross-ticker comparisons give each ticker equal weight. The displayed value is the median across tickers of each ticker’s mean cost or mean cost reduction. The displayed value is not an execution-volume-weighted market average.</p>
+<div class="table-wrap"><table><thead><tr><th>Side / quantity</th><th>Tickers with common starts</th><th>Median mean cost: 10 min</th><th>Median mean cost: 60 min</th><th>Median mean reduction</th></tr></thead><tbody>
+<tr><td>Buy / 0.01%</td><td>180</td><td>2.205</td><td>0.915</td><td>1.198</td></tr>
+<tr><td>Buy / 0.108%</td><td>180</td><td>1.824</td><td>0.805</td><td>0.997</td></tr>
+<tr><td>Buy / 0.963%</td><td>180</td><td>2.926</td><td>1.155</td><td>1.734</td></tr>
+<tr><td>Sell / 0.01%</td><td>180</td><td>2.213</td><td>0.897</td><td>1.298</td></tr>
+<tr><td>Sell / 0.108%</td><td>180</td><td>1.898</td><td>0.825</td><td>1.055</td></tr>
+<tr><td>Sell / 0.963%</td><td>180</td><td>2.870</td><td>1.177</td><td>1.784</td></tr>
+</tbody></table></div>
+<p>All cost values in the table are basis points. The exact share quantity changes across dates because each quantity is a fixed fraction of the preceding twenty completed sessions’ mean visible Nasdaq volume. The three grid fractions are the nearest existing grid points to 0.01%, 0.1%, and 1% of that volume. The actual fractions appear in the table.</p>
+<figure><img src="patterns-assets/initial/cost_quantity_deadlines.png" alt="Cost versus quantity on a common start sample. Each ticker contributes a mean; the curves report the median ticker mean."><figcaption>Cost versus quantity on a common start sample. Each ticker contributes a mean; the curves report the median ticker mean.</figcaption></figure>
+<figure><img src="patterns-assets/initial/waiting_by_volume_group.png" alt="Cost reduction from a ten-minute deadline to a sixty-minute deadline, by fixed asset volume group. Each bar reports a median across ticker means."><figcaption>Cost reduction from a ten-minute deadline to a sixty-minute deadline, by fixed asset volume group. Each bar reports a median across ticker means.</figcaption></figure>
+<p>The volume groups classify sixty-five tickers each. The paired waiting-gain bars have fifty contributing low-volume tickers, sixty-five mid-volume tickers and sixty-five high-volume tickers on each side. The other low-volume tickers lack a common observed sample across all three displayed quantities and both deadlines. The volume groups rank each ticker’s median lagged average daily visible Nasdaq share volume across eligible dates. The volume groups describe trading activity on the observed venue. The volume groups do not measure market capitalization, float, sector, or verified tick-size class.</p>
+<h3>Does the benefit become smaller at longer deadlines?</h3>
+<p>The next chart uses every deadline. Each quantity keeps the same observed starts across all eleven deadlines inside each ticker. Different quantity curves can use different starts, so the earlier endpoint chart supplies the stricter same-start comparison across quantities.</p>
+<figure><img src="patterns-assets/initial/all_deadline_curves.png" alt="Minimum cost across all deadlines. Each quantity uses an unchanged within-ticker observation sample across deadlines. Different quantities can have different supported starts."><figcaption>Minimum cost across all deadlines. Each quantity uses an unchanged within-ticker observation sample across deadlines. Different quantities can have different supported starts.</figcaption></figure>
+<p>A downward horizon curve is mechanical, but a shrinking benefit from an additional five minutes is not imposed. The next table compares the first extra five minutes, from ten to fifteen minutes, with the last extra five minutes, from fifty-five to sixty minutes. Each ticker’s two increments use exactly the same observed starts.</p>
+<div class="table-wrap"><table><thead><tr><th>Side / quantity</th><th>Tickers</th><th>Median mean gain: 10→15 min</th><th>Median mean gain: 55→60 min</th><th>First gain larger: ticker share</th></tr></thead><tbody>
+<tr><td>Buy / 0.01%</td><td>180</td><td>0.436</td><td>0.054</td><td>100.0%</td></tr>
+<tr><td>Buy / 0.108%</td><td>189</td><td>0.436</td><td>0.044</td><td>98.4%</td></tr>
+<tr><td>Buy / 0.963%</td><td>192</td><td>0.462</td><td>0.060</td><td>97.9%</td></tr>
+<tr><td>Sell / 0.01%</td><td>180</td><td>0.438</td><td>0.055</td><td>99.4%</td></tr>
+<tr><td>Sell / 0.108%</td><td>188</td><td>0.434</td><td>0.047</td><td>99.5%</td></tr>
+<tr><td>Sell / 0.963%</td><td>192</td><td>0.463</td><td>0.061</td><td>95.8%</td></tr>
+</tbody></table></div>
+<p>The table reports basis points. The table describes improvements in the minimum available cost. The table does not identify when a particular winning programme finishes.</p>
+<h2>Quantity slopes and exact-quantity feasibility</h2>
+<p>A larger quantity need not have a higher minimum per-share cost. A 200-share recorded execution cannot be split into a 100-share execution under the current rules. A very cheap 200-share recorded execution can therefore help the 200-share minimum while remaining unavailable for the 100-share minimum. Different exact quantities do not produce nested choice sets.</p>
+<p>The strict same-start comparison also shows a non-monotone quantity pattern across tickers. At the ten-minute deadline, the intermediate quantity of 0.108% ADV has a lower mean buy cost than the smallest quantity of 0.01% ADV for 80.0% of 180 tickers. The very small quantity is therefore often harder to assemble cheaply under the whole-execution rule than an intermediate quantity. The comparison is consistent with indivisibility mattering, but the comparison alone does not prove the exact mechanism.</p>
+<p>The following chart compares adjacent quantities at the same ticker, date, start, side and horizon. The chart reports how often the larger quantity has a lower cost. Every comparison requires both costs to be observed. The chart uses no extrapolated cells and imposes no positive quantity slope.</p>
+<figure><img src="patterns-assets/initial/quantity_reversals.png" alt="Frequency of lower costs at the larger of two adjacent quantities. Each heatmap value is the median ticker frequency on paired observed starts."><figcaption>Frequency of lower costs at the larger of two adjacent quantities. Each heatmap value is the median ticker frequency on paired observed starts.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Side / horizon</th><th>Supported adjacent-quantity comparisons</th><th>Larger quantity cheaper: pooled share</th><th>Median ticker share</th></tr></thead><tbody>
+<tr><td>Sell / 10 min</td><td>65,518,401</td><td>23.9%</td><td>26.5%</td></tr>
+<tr><td>Sell / 60 min</td><td>121,482,908</td><td>20.8%</td><td>21.7%</td></tr>
+<tr><td>Buy / 10 min</td><td>64,679,730</td><td>24.1%</td><td>26.4%</td></tr>
+<tr><td>Buy / 60 min</td><td>121,888,402</td><td>20.8%</td><td>21.6%</td></tr>
+</tbody></table></div>
+<p>The pooled frequency weights every supported comparison equally. The median ticker frequency gives every ticker equal rank. The two summaries can differ because tickers have different numbers of available costs. A reversal is counted whenever the decrease exceeds 0.000000001 basis points, so the reversal frequency includes economically very small differences. The same-start quantity-cost table above reports actual cost magnitudes for the broader quantity comparison.</p>
+<p>Relative quantities that round to zero shares remain unavailable. The missing-cost decomposition below separates that arithmetic issue from missing costs at a positive exact quantity.</p>
+<div class="table-wrap"><table><thead><tr><th>Requested grid fraction</th><th>Zero-share share of scheduled starts</th><th>Positive-target coverage: 10 min</th><th>Positive-target coverage: 60 min</th></tr></thead><tbody>
+<tr><td>0.01%</td><td>10.7%</td><td>65.6%</td><td>92.7%</td></tr>
+<tr><td>0.108%</td><td>4.4%</td><td>59.0%</td><td>89.1%</td></tr>
+<tr><td>0.963%</td><td>1.4%</td><td>25.9%</td><td>84.3%</td></tr>
+<tr><td>2%</td><td>0.8%</td><td>9.8%</td><td>76.0%</td></tr>
+</tbody></table></div>
+<p>The coverage table counts buy starts. A positive target can still have no admissible exact combination of eligible recorded executions. The coverage table does not establish market-wide inability to execute. The observed-data restriction, whole-execution restriction, exact-quantity restriction, and quote-validity rules all matter.</p>
+<h2>How the surface relates to standard measures</h2>
+<p>Spread is the time-average quoted bid–ask spread over the preceding twenty seconds, in basis points. Relative trading activity is executed visible shares during the preceding sixty seconds divided by the preceding twenty completed sessions’ mean daily visible Nasdaq share volume, expressed as percent of usual daily volume per minute. Relative trading activity measures how busy recent trading has been compared with the ticker’s usual daily trading.</p>
+<p>Depth is the time-average displayed ask shares for buys or displayed bid shares for sells over the preceding twenty seconds. Depth at the best price uses one book level. Depth across five levels sums five consecutive actual book levels. Both depth regressors divide depth by lagged average daily volume and express the ratio in percent. Midpoint volatility is the square root of summed squared one-second log-midpoint returns over the preceding five minutes, expressed in basis points. All standard measures use data strictly before the surface start.</p>
+<p>Every individual-ticker regression keeps the relative quantity fraction and horizon fixed, or uses a fixed complete basket of relative-quantity and horizon cells. The exact share quantity changes across dates as lagged daily volume changes. Every individual-ticker regression includes trading-date and exact five-minute-clock fixed effects. Standard errors allow observations from the same trading date to be dependent. The regressions describe conditional historical associations. The regressions do not prove causal effects or validate a real-time execution strategy.</p>
+<p>The snapshot contains complete activity profiles for 195 tickers, complete volatility profiles for 195 tickers, complete best-price depth profiles for 16 tickers, and complete five-level depth profiles for 14 tickers. The depth cohort is incomplete and can be unrepresentative. Each displayed sealed family is checked, but the upstream full-measure audit remains a separate completion gate. The report will refresh automatically after the remaining depth work and the complete independent audit finish.</p>
+<p>The table below concerns whole-surface regressions. “Positive” and “negative” count estimated slope signs. A positive activity slope can reflect order pressure, whereas activity can also enlarge the set of cheap future executions. Neither activity direction is imposed. A negative depth slope is intuitive, but the depth definition and the execution minimum measure different aspects of liquidity.</p>
+<div class="table-wrap"><table><thead><tr><th>Measure / side</th><th>Estimable tickers</th><th>Positive slopes</th><th>Negative slopes</th><th>Median partial R²</th></tr></thead><tbody>
+<tr><td>Depth across five levels / Sell</td><td>13</td><td>7</td><td>6</td><td>0.015%</td></tr>
+<tr><td>Depth across five levels / Buy</td><td>13</td><td>4</td><td>9</td><td>0.039%</td></tr>
+<tr><td>Depth at the best price / Sell</td><td>15</td><td>5</td><td>10</td><td>0.039%</td></tr>
+<tr><td>Depth at the best price / Buy</td><td>15</td><td>2</td><td>13</td><td>0.017%</td></tr>
+<tr><td>Spread / Sell</td><td>173</td><td>155</td><td>18</td><td>0.838%</td></tr>
+<tr><td>Spread / Buy</td><td>174</td><td>153</td><td>21</td><td>0.574%</td></tr>
+<tr><td>Relative trading activity / Sell</td><td>173</td><td>32</td><td>141</td><td>0.261%</td></tr>
+<tr><td>Relative trading activity / Buy</td><td>174</td><td>35</td><td>139</td><td>0.219%</td></tr>
+<tr><td>Midpoint volatility / Sell</td><td>173</td><td>90</td><td>83</td><td>0.240%</td></tr>
+<tr><td>Midpoint volatility / Buy</td><td>174</td><td>94</td><td>80</td><td>0.301%</td></tr>
+</tbody></table></div>
+<p>Slope signs alone do not establish statistical evidence. The downloadable cell table reports false-discovery-rate q values within each ticker, side, measure and window. Aggregate p values are exploratory and are not jointly adjusted across every ticker, basket and measure. Raw slopes have different units across the measures and should not be compared as effect-size rankings.</p>
+<h3>How the associations vary across the surface</h3>
+<p>Activity slopes are predominantly negative at separate quantity–deadline cells: busier recent trading generally accompanies a lower later minimum cost under the recorded-execution definition. Volatility slopes show more mixed signs. The volatility estimates tend to be more positive at short deadlines and more negative at long deadlines. The quantity and deadline cells have different available observations, so the sign pattern is a candidate finding rather than a clean same-observation test of patience.</p>
+<figure><img src="patterns-assets/initial/cell_signs_activity_volatility.png" alt="Share of estimable tickers with a positive coefficient at each fixed quantity and deadline. Blue means more negative estimates; red means more positive estimates. Sign counts include statistically uncertain slopes and cell samples differ."><figcaption>Share of estimable tickers with a positive coefficient at each fixed quantity and deadline. Blue means more negative estimates; red means more positive estimates. Sign counts include statistically uncertain slopes and cell samples differ.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Measure / side / region</th><th>Estimable ticker–cells</th><th>Positive slopes</th><th>FDR-positive slopes</th><th>FDR-negative slopes</th></tr></thead><tbody>
+<tr><td>Relative trading activity / Sell / Large quantity, long horizon</td><td>16,095</td><td>5.9%</td><td>70</td><td>10,373</td></tr>
+<tr><td>Relative trading activity / Sell / Large quantity, short horizon</td><td>19,263</td><td>6.1%</td><td>51</td><td>12,771</td></tr>
+<tr><td>Relative trading activity / Sell / Small quantity, long horizon</td><td>12,009</td><td>7.5%</td><td>57</td><td>6,862</td></tr>
+<tr><td>Relative trading activity / Sell / Small quantity, short horizon</td><td>14,361</td><td>6.0%</td><td>60</td><td>9,134</td></tr>
+<tr><td>Relative trading activity / Buy / Large quantity, long horizon</td><td>16,130</td><td>5.8%</td><td>38</td><td>10,774</td></tr>
+<tr><td>Relative trading activity / Buy / Large quantity, short horizon</td><td>19,265</td><td>6.4%</td><td>79</td><td>13,097</td></tr>
+<tr><td>Relative trading activity / Buy / Small quantity, long horizon</td><td>11,975</td><td>7.4%</td><td>28</td><td>7,298</td></tr>
+<tr><td>Relative trading activity / Buy / Small quantity, short horizon</td><td>14,329</td><td>6.6%</td><td>51</td><td>9,342</td></tr>
+<tr><td>Midpoint volatility / Sell / Large quantity, long horizon</td><td>16,101</td><td>41.7%</td><td>1,678</td><td>1,909</td></tr>
+<tr><td>Midpoint volatility / Sell / Large quantity, short horizon</td><td>19,315</td><td>55.4%</td><td>2,392</td><td>1,485</td></tr>
+<tr><td>Midpoint volatility / Sell / Small quantity, long horizon</td><td>12,019</td><td>44.8%</td><td>1,321</td><td>1,548</td></tr>
+<tr><td>Midpoint volatility / Sell / Small quantity, short horizon</td><td>14,374</td><td>55.4%</td><td>1,973</td><td>1,315</td></tr>
+<tr><td>Midpoint volatility / Buy / Large quantity, long horizon</td><td>16,155</td><td>43.8%</td><td>1,657</td><td>1,915</td></tr>
+<tr><td>Midpoint volatility / Buy / Large quantity, short horizon</td><td>19,351</td><td>54.1%</td><td>2,259</td><td>1,673</td></tr>
+<tr><td>Midpoint volatility / Buy / Small quantity, long horizon</td><td>11,979</td><td>44.1%</td><td>1,287</td><td>1,654</td></tr>
+<tr><td>Midpoint volatility / Buy / Small quantity, short horizon</td><td>14,332</td><td>52.3%</td><td>1,888</td><td>1,504</td></tr>
+</tbody></table></div>
+<p>The FDR counts use the existing separate 330-cell families for every ticker, side, measure and window. The FDR counts do not control every exploratory comparison across all tickers together. A possible strategic interpretation is that volatile conditions can be costly for urgent execution but can provide more future cheap execution opportunities when the deadline is longer. The current sign map does not establish that mechanism. A paired waiting-gain regression on identical observations would test the mechanism more directly.</p>
+<h3>Compare each measure with spread on the same observations</h3>
+<p>For each alternative measure, the existing pipeline re-estimates the preceding-twenty-second spread regression on exactly the observations used for the alternative measure. Partial R² measures the share of cost variation explained after removing date and clock effects. The comparison below uses identical cost observations within each measure-versus-spread pair.</p>
+<figure><img src="patterns-assets/initial/measure_vs_matched_spread.png" alt="Whole-surface explanatory power. Each selected measure is compared with spread on identical observations. The depth cohorts may be smaller."><figcaption>Whole-surface explanatory power. Each selected measure is compared with spread on identical observations. The depth cohorts may be smaller.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Measure / side</th><th>Matched tickers</th><th>Median measure partial R²</th><th>Median matched-spread partial R²</th><th>Tickers with higher measure R²</th></tr></thead><tbody>
+<tr><td>Depth across five levels / Sell</td><td>13</td><td>0.015%</td><td>3.784%</td><td>0/13</td></tr>
+<tr><td>Depth across five levels / Buy</td><td>13</td><td>0.039%</td><td>2.506%</td><td>0/13</td></tr>
+<tr><td>Depth at the best price / Sell</td><td>15</td><td>0.039%</td><td>2.423%</td><td>0/15</td></tr>
+<tr><td>Depth at the best price / Buy</td><td>15</td><td>0.017%</td><td>2.196%</td><td>0/15</td></tr>
+<tr><td>Relative trading activity / Sell</td><td>173</td><td>0.261%</td><td>1.546%</td><td>23/173</td></tr>
+<tr><td>Relative trading activity / Buy</td><td>174</td><td>0.219%</td><td>1.316%</td><td>30/174</td></tr>
+<tr><td>Midpoint volatility / Sell</td><td>173</td><td>0.240%</td><td>1.546%</td><td>26/173</td></tr>
+<tr><td>Midpoint volatility / Buy</td><td>174</td><td>0.301%</td><td>1.316%</td><td>34/174</td></tr>
+</tbody></table></div>
+<p>The table compares each alternative with spread on a matched sample. The table does not rank all alternative measures on one common sample. A comparison between activity and depth would require a further intersection of observation support. A regression adding activity or depth alongside spread would answer whether the additional measure explains information beyond spread; the current separate regressions do not answer that incremental-information question.</p>
+<h3>Opening observations affect the comparison</h3>
+<p>The activity and volatility features require the complete preceding window to lie inside regular trading hours. The 09:30 surface start therefore has no preceding regular-session activity or volatility value. The original spread history can include the preceding pre-open quotes. The matched spread regressions exclude starts without the alternative measure and then reapply the fixed-effect singleton checks. The matched regressions can therefore differ appreciably from the original full spread regressions.</p>
+<div class="table-wrap"><table><thead><tr><th>Ticker / side</th><th>Original starts</th><th>Matched starts</th><th>Original spread partial R²</th><th>Matched spread partial R²</th></tr></thead><tbody>
+<tr><td>AMZN / Buy</td><td>2,824</td><td>2,466</td><td>0.597%</td><td>7.085%</td></tr>
+<tr><td>AMZN / Sell</td><td>2,846</td><td>2,521</td><td>1.323%</td><td>5.987%</td></tr>
+<tr><td>GOOGL / Buy</td><td>3,000</td><td>2,674</td><td>1.084%</td><td>5.454%</td></tr>
+<tr><td>GOOGL / Sell</td><td>3,293</td><td>2,971</td><td>2.355%</td><td>5.186%</td></tr>
+<tr><td>ORCL / Buy</td><td>3,856</td><td>3,626</td><td>0.056%</td><td>2.656%</td></tr>
+<tr><td>ORCL / Sell</td><td>3,715</td><td>3,498</td><td>0.371%</td><td>3.784%</td></tr>
+</tbody></table></div>
+<p>The table uses the activity-sixty-second matched spread sample. The examples show a sample-definition sensitivity, not evidence that omitting the opening observations provides a universally correct specification. The opening state and the regular-session state can represent different economic settings.</p>
+<h2>Does a prior measure describe the benefit of waiting?</h2>
+<p>The following chart studies a different outcome: the reduction in minimum cost when the deadline moves from ten minutes to sixty minutes. For each ticker, the comparison keeps the quantity fixed and requires both deadline costs plus the selected prior measure and spread. The prior measure is centered around the mean prior measure for the same date. The lowest and highest quarters of the centered prior measure define the low and high groups. The chart compares the mean waiting gain between the high and low groups, then reports the median difference across tickers.</p>
+<figure><img src="patterns-assets/initial/waiting_and_prior_conditions.png" alt="High-minus-low prior-condition difference in waiting gains. This within-date stratification is descriptive and does not remove clock effects."><figcaption>High-minus-low prior-condition difference in waiting gains. This within-date stratification is descriptive and does not remove clock effects.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Prior measure / side</th><th>Tickers</th><th>Median high-minus-low waiting gain, bps</th><th>High group has larger waiting gain</th></tr></thead><tbody>
+<tr><td>Spread / Buy</td><td>191</td><td>0.834</td><td>95.8%</td></tr>
+<tr><td>Spread / Sell</td><td>190</td><td>0.913</td><td>96.8%</td></tr>
+<tr><td>Relative trading activity / Buy</td><td>185</td><td>-0.064</td><td>25.4%</td></tr>
+<tr><td>Relative trading activity / Sell</td><td>185</td><td>-0.072</td><td>18.4%</td></tr>
+<tr><td>Midpoint volatility / Buy</td><td>191</td><td>0.639</td><td>95.8%</td></tr>
+<tr><td>Midpoint volatility / Sell</td><td>190</td><td>0.692</td><td>95.3%</td></tr>
+</tbody></table></div>
+<p>The numerical table uses the largest displayed relative quantity. Wider prior spreads and higher prior volatility generally accompany a larger observed benefit from additional time in the descriptive comparison. Higher prior activity generally accompanies a smaller observed waiting benefit. One possible explanation is that cheap execution opportunities arrive sooner when trading is already busy. The descriptive comparison does not establish that explanation.</p>
+<p>The waiting-gain chart is a descriptive comparison. The waiting-gain chart does not remove time-of-day effects. A next regression can use the waiting gain as the outcome and retain date and clock fixed effects. Such a regression would ask whether the currently observed measure describes the future opportunity to benefit from patience, rather than only the future minimum cost level.</p>
+<h2>Across-asset differences</h2>
+<p>The volume-group waiting chart already shows how waiting gains differ across assets with different usual visible trading volumes. The following rank correlations compare ticker properties with the ticker’s mean buy cost and mean waiting gain at the largest of the three displayed relative quantities. The comparisons use the same three-quantity start sample inside each ticker. Each correlation gives one observation to each ticker. The price property is the median of daily median valid prestart midpoints on twenty evenly spaced eligible dates for each ticker. The price property uses observed quotes rather than an assumed tick-size assignment.</p>
+<div class="table-wrap"><table><thead><tr><th>Ticker property</th><th>Outcome</th><th>Tickers</th><th>Rank correlation</th></tr></thead><tbody>
+<tr><td>Usual visible daily share volume</td><td>Ten-to-sixty-minute mean waiting gain</td><td>180</td><td>-0.463</td></tr>
+<tr><td>Median prior spread</td><td>Ten-to-sixty-minute mean waiting gain</td><td>180</td><td>0.978</td></tr>
+<tr><td>Median prior volatility</td><td>Ten-to-sixty-minute mean waiting gain</td><td>180</td><td>0.674</td></tr>
+<tr><td>Usual visible daily share volume</td><td>Ten-minute mean cost</td><td>180</td><td>-0.619</td></tr>
+<tr><td>Median prior spread</td><td>Ten-minute mean cost</td><td>180</td><td>0.975</td></tr>
+<tr><td>Median prior volatility</td><td>Ten-minute mean cost</td><td>180</td><td>0.566</td></tr>
+<tr><td>Typical sampled midpoint price</td><td>Ten-to-sixty-minute mean waiting gain</td><td>180</td><td>-0.081</td></tr>
+<tr><td>Typical sampled midpoint price</td><td>Ten-minute mean cost</td><td>180</td><td>-0.023</td></tr>
+</tbody></table></div>
+<p>The rank correlations are descriptive. Different tickers share market-wide dates and shocks. The nominal screening p values in the supporting file do not provide dependence-robust cross-asset inference. The report does not make significance claims from those screening p values. Bps costs also depend on the price scale, and the current comparison does not assign verified legal tick-size classes or claim a market-cap effect.</p>
+<h2>Buy–sell differences and time-of-day patterns</h2>
+<p>Buy–sell comparisons require both sides to have observed ten-minute and sixty-minute costs at the same quantity and start. A permanent direction of the buy–sell difference is not imposed. The following values summarize paired buy and sell costs at the largest displayed relative quantity.</p>
+<div class="table-wrap"><table><thead><tr><th>Deadline</th><th>Tickers with paired sides</th><th>Median mean buy minus sell cost</th><th>Median mean absolute side gap</th></tr></thead><tbody>
+<tr><td>10 minutes</td><td>188</td><td>-0.011</td><td>1.203</td></tr>
+<tr><td>60 minutes</td><td>188</td><td>-0.002</td><td>0.482</td></tr>
+</tbody></table></div>
+<p>A small average signed side difference can coexist with a large absolute side gap. Buy and sell minima are optimized separately. Paired buy and sell comparisons do not identify one shared optimal execution path.</p>
+<p>The supporting intraday table compares 10:00, 12:00 and 14:55 New York time on exactly the same dates inside each ticker, side and quantity. Dates without all three observed clock values remain outside that clock comparison. Early-close days without an afternoon start are not treated as failed executions. The clock comparison is descriptive; the individual and pooled regressions separately control recurring clock patterns.</p>
+<div class="table-wrap"><table><thead><tr><th>Side / start clock</th><th>Tickers</th><th>Median same-date count</th><th>Median mean ten-minute cost, bps</th><th>Median mean waiting gain, bps</th></tr></thead><tbody>
+<tr><td>Buy / 10:00</td><td>172</td><td>40</td><td>3.297</td><td>2.054</td></tr>
+<tr><td>Buy / 12:00</td><td>172</td><td>40</td><td>2.597</td><td>1.451</td></tr>
+<tr><td>Buy / 14:55</td><td>172</td><td>40</td><td>2.087</td><td>1.520</td></tr>
+<tr><td>Sell / 10:00</td><td>174</td><td>43</td><td>3.510</td><td>2.382</td></tr>
+<tr><td>Sell / 12:00</td><td>174</td><td>43</td><td>2.808</td><td>1.574</td></tr>
+<tr><td>Sell / 14:55</td><td>174</td><td>43</td><td>2.068</td><td>1.502</td></tr>
+</tbody></table></div>
+<p>The table uses the largest displayed relative quantity. On the supported same-date samples, ten-minute costs are generally lower at 14:55 than at noon, and lower at noon than at 10:00. The comparison stops before the final market minutes; the table is not a test of the full opening-to-closing spread pattern. Each ticker’s underlying day sample is conditional on observed costs at all three clocks.</p>
+<p>The supporting subperiod table repeats the paired waiting comparison separately in 2025 and 2026. A positive waiting gain in both periods is not an independent empirical validation of the horizon-slope sign, because horizon nesting imposes the sign. The useful robustness questions concern waiting-gain magnitude and relative asset rankings across periods.</p>
+<h2>Pooled spread results: a strong sample-selection warning</h2>
+<p>The pooled regression combines tickers at the same relative quantity and horizon. The pooled regression includes ticker-by-date and ticker-by-clock fixed effects. Each ticker receives equal total weight in the actual regression sample. Standard errors allow dependence within ticker and within actual date. The pooled regressions currently use spread; the separate alternative-measure regressions are individual-ticker regressions.</p>
+<p>The completed pooled whole-surface regression explains only 0.024% of remaining buy-cost variation and 0.049% of remaining sell-cost variation with the preceding-twenty-second spread. The buy slope is approximately 0.00155 cost basis points per spread basis point. The sell slope is approximately 0.00249. A statistically detectable slope can therefore correspond to little explained variation.</p>
+<h3>Exceptional source events strongly affect the pooled R²</h3>
+<p>A separate influence diagnostic reproduces the saved pooled whole-surface regressions with the unchanged estimator and decomposes the cost variation remaining after fixed effects. The WDAY contribution is 90.32% for buys and 92.66% for sells. The WDAY episode on 13 August 2026 alone contributes 87.12% of buy variation and 89.65% of sell variation, from only six buy starts and four sell starts in the complete-basket regression samples. Overlapping windows repeatedly expose the minimum to the same unusual event.</p>
+<div class="table-wrap"><table><thead><tr><th>Side / sample</th><th>Spread slope</th><th>Partial R²</th><th>Starts</th></tr></thead><tbody>
+<tr><td>Buy / Original sample</td><td>0.001550</td><td>0.0239%</td><td>365,572</td></tr>
+<tr><td>Buy / Exploratory: WDAY excluded</td><td>0.001520</td><td>0.2366%</td><td>363,150</td></tr>
+<tr><td>Sell / Original sample</td><td>0.002493</td><td>0.0489%</td><td>378,496</td></tr>
+<tr><td>Sell / Exploratory: WDAY excluded</td><td>0.002417</td><td>0.6254%</td><td>375,723</td></tr>
+</tbody></table></div>
+<p>Removing WDAY in the separate influence check changes the slope only modestly while raising partial R² by roughly an order of magnitude. The remaining explained variation is still below one percent. Equal total weight per ticker does not equalize the variance of each ticker’s outcome, so one ticker with exceptional costs can dominate the pooled denominator. The extreme source context therefore materially affects the R² interpretation. The leave-WDAY-out calculation was selected after the source-QA flag and is exploratory. The leave-WDAY-out calculation is not a cleaned baseline and does not establish which source observations should be excluded.</p>
+<p>Using each cell’s own available observations, all 330 pooled buy slopes and all 330 pooled sell slopes are positive. A 5% false-discovery-rate check retains 328 buy cells and 327 sell cells. A separate same-observation exercise requires a complete surface for both sides and then applies the fixed-effect checks. The same-observation exercise retains 157,327 starts from 166 tickers. No cell passes the 5% false-discovery-rate cutoff in that same-observation exercise.</p>
+<figure><img src="patterns-assets/initial/spread_support_sensitivity.png" alt="Spread explanatory power using each cell’s available observations versus the identical complete-surface observation sample."><figcaption>Spread explanatory power using each cell’s available observations versus the identical complete-surface observation sample.</figcaption></figure>
+<p>The same-observation comparison changes the sample, sample size, market states and potentially the target population. The same-observation comparison does not prove that composition alone causes the available-cell association. The absence of significant same-observation slopes does not prove a zero relationship in the population. The global 95%-coverage core contains no cells; the analysis does not silently lower that threshold.</p>
+<p>The pooled small/short regional mean has a higher partial R² than the pooled large/short regional mean: 0.510% versus 0.184% for buys, and 0.256% versus 0.152% for sells. Across individual tickers, the median small/short partial R² also exceeds the median large/short partial R². Regional samples differ, so the regional comparison is not a formal interaction test on one common sample.</p>
+<h2>Expected patterns, surprises, and interpretations</h2>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Observed result</th><th>Interpretation limit</th></tr></thead><tbody>
+<tr><td>Does more time reduce minimum cost?</td><td>Yes; the amount of the reduction differs by quantity and asset.</td><td>The sign follows from nested choice sets. Historical hindsight is required.</td></tr>
+<tr><td>Does a larger quantity always cost more per share?</td><td>No; paired adjacent-quantity reversals occur.</td><td>Whole executions and exact targets give non-nested quantity choices.</td></tr>
+<tr><td>Does spread explain mainly the large-order part?</td><td>No universal pattern; the all-asset small-region results can be stronger.</td><td>Region support differs and the original three assets were not representative of every asset.</td></tr>
+<tr><td>Do many significant spread slopes mean strong explanatory power?</td><td>No; available pooled slopes are mostly significant with low partial R².</td><td>Large samples can detect economically small associations.</td></tr>
+<tr><td>Do the spread results survive identical complete-surface support?</td><td>The estimated strength falls sharply and no cell passes the FDR cutoff.</td><td>The smaller selected support also changes uncertainty and the population represented.</td></tr>
+<tr><td>Should higher activity always lower costs?</td><td>No sign restriction; the individual results show asset-dependent slopes.</td><td>Activity can represent pressure, replenishment, and more candidate executions.</td></tr>
+<tr><td>Does shallow depth automatically mean high hindsight cost?</td><td>The depth regression examines that association directly.</td><td>Starting visible depth can differ from future replenishment and the hindsight candidate set.</td></tr>
+<tr><td>Does a flat horizon segment identify the actual completion time?</td><td>No winning path is stored in the current surface summaries.</td><td>A cost plateau shows no further observed improvement in the minimum, not a typical completion time.</td></tr>
+</tbody></table></div>
+<h2>Most useful next tests for strategic execution</h2>
+<ul>
+<li>Regress the paired ten-to-sixty-minute cost reduction on preceding spread, activity, depth and volatility, with the same date and clock controls. The outcome would directly describe the value of additional time.</li>
+</ul>
+<ul>
+<li>Specify an event-aware treatment of auction and resumption execution records, validate the treatment against original messages and book states, and show the resulting sensitivity before interpreting extreme minima as available trading opportunities.</li>
+</ul>
+<ul>
+<li>Add the standard measures jointly on one common observation sample. The joint regressions would ask whether depth, activity or volatility explains future execution opportunity beyond spread.</li>
+</ul>
+<ul>
+<li>Reconstruct winning execution combinations on a small predeclared sample. The reconstruction could report completion time, child count, concentration and waiting intervals. The current cost-only summaries cannot provide those path statistics.</li>
+</ul>
+<ul>
+<li>Compare the hindsight minimum with a predeclared feasible execution rule evaluated on recorded executions, while keeping quantity, data support and information timing explicit. Such a comparison would distinguish the hindsight opportunity from the performance of a rule available at the programme start.</li>
+</ul>
+<h2>Data, coverage and supporting files</h2>
+<p>The native source covers 195 delivered tickers and 80,907 ticker–date records from 2 January 2025 through 16 September 2026. The delivered universe includes equities and exchange-traded funds; the delivered universe is not a random sample of all listed equities. The normalized regression input contains 75,988 eligible ticker–dates and 5,070,496 possible starts from 3 February 2025 through 16 September 2026. Individual ticker date ranges can end earlier. Every start is scheduled five minutes apart. Deadlines run from ten to sixty minutes in five-minute increments. The latest scheduled start is sixty minutes before the session close.</p>
+<p>The thirty normalized quantity fractions run from 0.01% to 2% of the preceding twenty completed sessions’ mean visible Nasdaq daily execution volume. Exact quantities use the existing half-up integer rounding. Zero-share targets remain unavailable. Regression outcomes are original child-midpoint costs in basis points. No per-surface minimum shift, interpolated cost or spline estimate enters the empirical results.</p>
+<p>The individual-day surface viewer uses a separate native share grid that stays fixed within a ticker across dates. The empirical comparisons in the present report use the normalized regression quantity grid so that relative size is comparable across tickers. Both grids use the same recorded-execution minimum definition. The normalized grid is recomputed at exact integer targets; the normalized costs are not interpolated from the native grid.</p>
+<p>Every empirical description is exploratory. The report reuses saved regressions rather than performing a new broad search for significant specifications. Cell q values belong to the existing within-ticker, side, measure and window families; the report does not interpret those q values as controlling every statement across the entire investigation. The paired waiting and shape descriptions report effect sizes and support rather than treating millions of overlapping starts as independent observations.</p>
+<p>The <a href="/coauthor-note/">methodology note</a> gives the detailed construction and regression equations. The individual regression tool and pooled regression tool remain available in the private research viewer.</p>
+<p>Supporting files: <a href="patterns-data/summary-tables.zip">finding tables</a>, <a href="patterns-data/analysis-manifest.json">machine-readable analysis manifest</a>, and <a href="patterns-data/independent-receipt.json">independent audit receipt</a>. The full rebuildable analysis tables remain on the server under the dated liquidity-patterns analysis folder. No execution tape is exported.</p></main></body></html>
